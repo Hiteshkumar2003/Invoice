@@ -1,0 +1,35 @@
+# Core dependencies
+python-dotenv==1.0.0
+pydantic>=2.7.0
+
+# Local LLM and OCR
+easyocr>=1.7.0
+
+# Image processing
+Pillow==10.3.0
+PyMuPDF==1.23.26
+pypdf==4.2.0
+numpy>=1.24,<2.0
+
+# LangChain ecosystem (latest compatible versions)
+langchain>=1.2.0
+langchain-community>=0.4.0
+langchain-groq>=1.1.0
+langgraph>=1.1.0
+
+# Database
+sqlalchemy==2.0.30
+chromadb==0.5.0
+
+# API framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# Testing and utilities
+pytest==8.2.0
+pytest-asyncio==0.23.6
+
+# Streamlit UI
+streamlit==1.32.0
+requests>=2.31.0
