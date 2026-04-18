@@ -1,6 +1,5 @@
-version: "3.9"
-
 services:
+  # PostgreSQL Database
   postgres:
     image: postgres:15-alpine
     container_name: invoice_postgres
@@ -20,6 +19,7 @@ services:
     networks:
       - invoice_network
 
+  # Combined FastAPI + Streamlit Application
   app:
     build:
       context: .
@@ -31,25 +31,17 @@ services:
       - "8000:8000"
       - "8501:8501"
     environment:
-      GROQ_API_KEY: ${GROQ_API_KEY}
-      GROQ_MODEL: llama-3.3-70b-versatile
-
-      # ✅ Correct DB connection (container-to-container)
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/invoices_db
-
-      # ✅ Chroma persistence
-      CHROMA_PERSIST_DIRECTORY: /app/chroma_db
-
-      # ❌ FIXED (NO localhost)
-      API_URL: http://app:8000
-
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=${GROQ_MODEL:-llama-3.3-70b-versatile}
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/invoices_db
+      - CHROMA_PERSIST_DIRECTORY=/app/chroma_db
+      - API_URL=http://localhost:8000
     depends_on:
       postgres:
         condition: service_healthy
-    restart: always   # ✅ auto-restart if crash
     networks:
       - invoice_network
-
+      
 volumes:
   postgres_data:
   chroma_data:
